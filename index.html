@@ -45,6 +45,7 @@ footer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;text-al
 .login-options{padding:10px;margin:-4px 0 12px;border:1px solid var(--line);border-radius:13px;background:#f8fbff}
 .login-options button{display:block;width:100%;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;text-align:right}
 .contact-link{color:var(--blue);text-decoration:none;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center}.fire{font-size:1.5rem;text-decoration:none}
 </style></head><body>
 <header><button class="plain" id="open" aria-label="منو"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><svg class="logo" width="44" viewBox="0 0 720 415" style="stroke-width:12"><path d="M43 382V52h394v330M50 52V40h16V26h13V13h27v13h13v14h14v12M139 52V40h16V26h13V13h27v13h13v14h14v12M228 52V40h16V26h13V13h27v13h13v14h14v12M317 52V40h16V26h13V13h27v13h13v14h14v12M43 229h47M390 229h47M61 244v123M72 244v123M408 244v123M419 244v123M90 382V229a150 150 0 0 1 300 0v153M109 382V229a131 131 0 0 1 262 0v153M453 382v-98a115 115 0 0 1 230 0v98M469 382v-98a99 99 0 0 1 198 0v98M16 382h688M39 402h642M222 61q18 22 36 0q-18 9-36 0"/></svg>KerASP</div></header>
 <dialog id="menu">
@@ -68,7 +69,7 @@ footer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;text-al
 </div>
 <details><summary><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>تنظیمات</summary><div><em>به زودی فعال می‌شود</em></div></details>
 <details><summary><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z"/></svg>امکانات</summary><div>فعلاً فقط جزوه‌نویسی. بعداً کلی چیز اضافه می‌شود 🤩</div></details>
-<details><summary><svg class="ic" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l4-7 4 7"/></svg>محصولات</summary><div>خرید اشتراک <em>به زودی فعال می‌شود</em></div></details>
+<details><summary><svg class="ic" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l4-7 4 7"/></svg>محصولات</summary><div><a class="row" id="sub-link" href="#subscribe">اشتراک جزوه‌نویسی</a></div></details>
 <details><summary><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h5l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v5C10 21 3 14 4 4z"/></svg>تماس با ما</summary>
   <div><p><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l18-7-3 16-6-5-3 4v-6l9-6-12 8z"/></svg>
   تلگرام: <a class="contact-link" href="https://t.me/kerasp_support" target="_blank" rel="noopener noreferrer">t.me/kerasp_support</a></p></div>
@@ -77,41 +78,47 @@ footer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;text-al
 </dialog>
 <main>
 <section id="home"><a class="card row" href="#modes"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM8 10h8M8 14h8M8 18h5"/></svg>جزوه‌نویسی</a></section>
-<section id="modes" hidden><a class="back" href="#home">‹ بازگشت</a><h2>جزوه‌ات را از چه چیزی بسازم؟</h2><a class="row" href="#text"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M12 6v14"/></svg><span>جزوه‌نویسی با متن</span><small>فعال</small></a><a class="row" href="#voice"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>جزوه‌نویسی با ویس</span><small>به زودی</small></a><a class="row" href="#image"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 17l6-6 5 5 3-3 4 4"/></svg><span>جزوه‌نویسی با تصویر</span><small>به زودی</small></a><a class="row" href="#doc"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM8 10h8M8 14h8M8 18h5"/></svg><span>با پاورپوینت، Word، PDF یا اکسل</span><small>به زودی</small></a></section>
-<section id="chat" hidden><a class="back" href="#modes">‹ بازگشت</a><h2 id="title"></h2><div id="log" aria-live="polite"></div>
+<section id="modes" hidden><div class="top"><a class="back" href="#home">‹ بازگشت</a><a class="fire" href="#subscribe" aria-label="کوپن جزوه‌سازی">🔥</a></div><h2>جزوه‌ات را از چه چیزی بسازم؟</h2><a class="row" href="#text"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M12 6v14"/></svg><span>جزوه‌نویسی با متن</span><small>فعال</small></a><a class="row" href="#voice"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>جزوه‌نویسی با ویس</span><small>فعال</small></a><a class="row" href="#image"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 17l6-6 5 5 3-3 4 4"/></svg><span>جزوه‌نویسی با تصویر</span><small>فعال</small></a><a class="row" href="#doc"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM8 10h8M8 14h8M8 18h5"/></svg><span>با پاورپوینت، Word، PDF یا اکسل</span><small>فعال</small></a></section>
+<section id="chat" hidden><div class="top"><a class="back" href="#modes">‹ بازگشت</a><a class="fire" href="#subscribe" aria-label="کوپن جزوه‌سازی">🔥</a></div><h2 id="title"></h2><div id="log" aria-live="polite"></div>
 <div class="bar"><label class="plain" id="clip"><svg class="ic" viewBox="0 0 24 24"><path d="M8 12l7-7a3 3 0 0 1 4 4l-9 9a5 5 0 0 1-7-7l8-8"/></svg><input type="file" id="file" hidden></label><textarea id="t" rows="2" placeholder="متن درس را اینجا بنویس"></textarea><button id="send">ارسال</button></div></section>
+<section id="subscribe" hidden><a class="back" href="#home">‹ بازگشت</a><h2>🔥 اشتراک جزوه‌نویسی</h2><p>خرید اشتراک به زودی فعال می‌شود.</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const titles={text:"جزوه‌نویسی با متن",voice:"جزوه‌نویسی با ویس",image:"جزوه‌نویسی با تصویر",doc:"با پاورپوینت، Word، PDF یا اکسل"};
-const types={voice:"audio/*",image:"image/*",doc:".ppt,.pptx,.doc,.docx,.pdf,.xls,.xlsx"};
-let mode="";
+const types={voice:"audio/*",image:"image/*",doc:".pptx,.docx,.pdf,.xlsx"};
+let mode="",busy=false;
 function add(text,me){const d=document.createElement("div");d.className="msg"+(me?" me":"");d.textContent=text;$("log").append(d);d.scrollIntoView();return d}
 function route(){
-  const h=location.hash.slice(1),chat=h in titles;
-  $("home").hidden=chat||h==="modes";$("modes").hidden=h!=="modes";$("chat").hidden=!chat;
-  if(!chat||h===mode)return;
+  const h=location.hash.slice(1),chat=h in titles,sub=h==="subscribe";
+  $("home").hidden=chat||sub||h==="modes";$("modes").hidden=h!=="modes";$("chat").hidden=!chat;$("subscribe").hidden=!sub;
+  if(!chat||h===mode||busy)return;
   mode=h;$("title").textContent=titles[h];$("log").textContent="";
   const on=h==="text";
   $("t").hidden=$("send").hidden=!on;$("clip").hidden=on;$("file").accept=types[h]||"";
-  add(on?"سلام! متن درس را بفرست تا جزوه، خلاصه و سؤال‌های امتحانی بسازم.":"این بخش به زودی فعال می‌شود."+" می‌توانی با دکمه‌ی گیره فایل انتخاب کنی، ولی هنوز پردازش نمی‌شود.");
+  add(on?"سلام! متن درس را بفرست تا جزوه، خلاصه و سؤال‌های امتحانی بسازم.":"سلام! با دکمه‌ی گیره فایل را انتخاب کن (کمتر از ۲۴ مگابایت) تا جزوه بسازم.");
 }
-$("file").onchange=e=>{const f=e.target.files[0];if(f){add(f.name,true);add("دریافت فایل به زودی فعال می‌شود. فایل ارسال نشد.")}e.target.value=""};
-$("send").onclick=async()=>{
-  const text=$("t").value.trim();if(!text)return;
-  add(text,true);$("t").value="";$("send").disabled=true;
-  const m=add("در حال ساخت جزوه…");
-  try{const body=new FormData();body.append("text",text);
+async function make(body){
+  busy=true;$("send").disabled=$("file").disabled=true;
+  const m=add("در حال ساخت جزوه… ممکن است چند دقیقه طول بکشد.");let ok=false;
+  try{body.append("mode",mode);
     const r=await fetch("api.php",{method:"POST",body});const data=await r.json();
-    m.textContent=data.notes;if(!r.ok)$("t").value=text;
-  }catch{m.textContent="به سرور وصل نشد. اینترنت و تنظیم api.php را بررسی کنید.";$("t").value=text}
-  $("send").disabled=false;
-};
+    m.textContent=data.notes;ok=r.ok;
+  }catch{m.textContent="جزوه ساخته نشد. اینترنت را بررسی کن و دوباره بفرست."}
+  busy=false;$("send").disabled=$("file").disabled=false;route();return ok;
+}
+$("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  add(f.name,true);if(f.size>24e6)return add("حجم فایل باید کمتر از ۲۴ مگابایت باشد.");
+  const body=new FormData();body.append("file",f);make(body);};
+$("send").onclick=async()=>{const text=$("t").value.trim();if(!text)return;
+  add(text,true);$("t").value="";const body=new FormData();body.append("text",text);
+  if(!await make(body))$("t").value=text;};
 $("login-toggle").onclick=()=>$("login-options").hidden=!$("login-options").hidden;
 document.querySelectorAll("[data-login]").forEach(btn=>btn.onclick=()=>{
   const names={email:"ایمیل",google:"گوگل",sms:"پیامک"};
   alert("ورود با "+names[btn.dataset.login]+" هنوز به سرویس احراز هویت متصل نشده است. این بخش پس از راه‌اندازی سرور فعال می‌شود.");
 });
+$("sub-link").onclick=()=>$("menu").close();
 $("open").onclick=()=>$("menu").showModal();$("close").onclick=()=>$("menu").close();
 onhashchange=route;route();
 </script></body></html>
