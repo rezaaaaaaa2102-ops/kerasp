@@ -46,6 +46,9 @@ footer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;text-al
 .login-options button{display:block;width:100%;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;text-align:right}
 .contact-link{color:var(--blue);text-decoration:none;font-weight:600}
 .top{display:flex;justify-content:space-between;align-items:center}.fire{font-size:1.5rem;text-decoration:none}
+.login-options input{width:100%;padding:9px;margin:4px 0;border:1px solid var(--line);border-radius:9px;font:inherit}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:420px;margin:auto;padding:12px 16px;border:1px solid #e0b400;border-radius:14px;background:#ffd93b;color:#3d2f00;font-weight:700;text-align:center;box-shadow:0 8px 24px #0002;opacity:0;visibility:hidden;transform:translateY(150%);transition:.4s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+#toast.show{opacity:1;visibility:visible;transform:none}
 </style></head><body>
 <header><button class="plain" id="open" aria-label="منو"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><svg class="logo" width="44" viewBox="0 0 720 415" style="stroke-width:12"><path d="M43 382V52h394v330M50 52V40h16V26h13V13h27v13h13v14h14v12M139 52V40h16V26h13V13h27v13h13v14h14v12M228 52V40h16V26h13V13h27v13h13v14h14v12M317 52V40h16V26h13V13h27v13h13v14h14v12M43 229h47M390 229h47M61 244v123M72 244v123M408 244v123M419 244v123M90 382V229a150 150 0 0 1 300 0v153M109 382V229a131 131 0 0 1 262 0v153M453 382v-98a115 115 0 0 1 230 0v98M469 382v-98a99 99 0 0 1 198 0v98M16 382h688M39 402h642M222 61q18 22 36 0q-18 9-36 0"/></svg>KerASP</div></header>
 <dialog id="menu">
@@ -54,7 +57,7 @@ footer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;text-al
   <div class="avatar" aria-label="جایگاه تصویر پروفایل">
     <svg class="ic" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-8 15-8 16 0"/></svg>
   </div>
-  <div class="account-meta"><strong>کاربر مهمان</strong><small>ایمیل یا شماره تماس پس از ورود نمایش داده می‌شود</small></div>
+  <div class="account-meta"><strong id="who">کاربر مهمان</strong><small id="who-sub">ایمیل یا شماره تماس پس از ورود نمایش داده می‌شود</small></div>
 </div>
 <button class="login-entry" id="login-toggle" type="button">
   <svg class="ic" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
@@ -65,8 +68,15 @@ footer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;text-al
   <button type="button" data-login="email">ورود با ایمیل</button>
   <button type="button" data-login="google">ورود با گوگل</button>
   <button type="button" data-login="sms">ورود با پیامک (SMS)</button>
-  <small>اتصال واقعی ورود ایمیل، گوگل و پیامک هنوز نیازمند راه‌اندازی سرویس احراز هویت و تنظیمات سرور است.</small>
+  <div id="otp" hidden>
+    <input id="to" dir="ltr">
+    <button type="button" id="get-code">دریافت کد</button>
+    <div id="step2" hidden><input id="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="کد ۶ رقمی">
+    <button type="button" id="check">تأیید و ورود</button></div>
+  </div>
+  <small id="login-msg" role="status"></small>
 </div>
+<button type="button" class="plain" id="logout" hidden>خروج از حساب</button>
 <details><summary><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>تنظیمات</summary><div><em>به زودی فعال می‌شود</em></div></details>
 <details><summary><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z"/></svg>امکانات</summary><div>فعلاً فقط جزوه‌نویسی. بعداً کلی چیز اضافه می‌شود 🤩</div></details>
 <details><summary><svg class="ic" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l4-7 4 7"/></svg>محصولات</summary><div><a class="row" id="sub-link" href="#subscribe">اشتراک جزوه‌نویسی</a></div></details>
@@ -83,6 +93,7 @@ footer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;text-al
 <div class="bar"><label class="plain" id="clip"><svg class="ic" viewBox="0 0 24 24"><path d="M8 12l7-7a3 3 0 0 1 4 4l-9 9a5 5 0 0 1-7-7l8-8"/></svg><input type="file" id="file" hidden></label><textarea id="t" rows="2" placeholder="متن درس را اینجا بنویس"></textarea><button id="send">ارسال</button></div></section>
 <section id="subscribe" hidden><a class="back" href="#home">‹ بازگشت</a><h2>🔥 اشتراک جزوه‌نویسی</h2><p>خرید اشتراک به زودی فعال می‌شود.</p></section>
 </main>
+<div id="toast" role="alert"></div>
 <script>
 const $=id=>document.getElementById(id);
 const titles={text:"جزوه‌نویسی با متن",voice:"جزوه‌نویسی با ویس",image:"جزوه‌نویسی با تصویر",doc:"با پاورپوینت، Word، PDF یا اکسل"};
@@ -110,15 +121,40 @@ async function make(body){
 $("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   add(f.name,true);if(f.size>24e6)return add("حجم فایل باید کمتر از ۲۴ مگابایت باشد.");
   const body=new FormData();body.append("file",f);make(body);};
-$("send").onclick=async()=>{const text=$("t").value.trim();if(!text)return;
+$("send").onclick=async()=>{await ready;if(!requireLogin())return;const text=$("t").value.trim();if(!text)return;
   add(text,true);$("t").value="";const body=new FormData();body.append("text",text);
   if(!await make(body))$("t").value=text;};
+// ---------- ورود ----------
+let user=null,method="",toastTimer;
+function toast(text){$("toast").textContent=text;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3500)}
+// برای هر امکان جدید: if(!requireLogin())return;
+function requireLogin(){if(user)return true;$("menu").close();toast("⚠️ اول وارد حساب کاربری شو");return false}
+function setUser(u){user=u;$("who").textContent=u||"کاربر مهمان";$("who-sub").textContent=u?"وارد شده‌ای":"ایمیل یا شماره تماس پس از ورود نمایش داده می‌شود";$("login-toggle").hidden=!!u;$("logout").hidden=!u;if(u)$("login-options").hidden=true}
+async function auth(action,data){
+  const r=await fetch("auth.php?action="+action,data?{method:"POST",body:new URLSearchParams(data)}:{});
+  const j=await r.json();if(!r.ok)throw new Error(j.error);return j;
+}
+async function run(btn,fn){
+  btn.disabled=true;$("login-msg").textContent="";
+  try{await fn()}catch(e){$("login-msg").textContent=e instanceof TypeError||e instanceof SyntaxError?"ارتباط برقرار نشد.":e.message}
+  btn.disabled=false;
+}
+const ready=auth("me").then(j=>setUser(j.user)).catch(()=>{});
 $("login-toggle").onclick=()=>$("login-options").hidden=!$("login-options").hidden;
 document.querySelectorAll("[data-login]").forEach(btn=>btn.onclick=()=>{
-  const names={email:"ایمیل",google:"گوگل",sms:"پیامک"};
-  alert("ورود با "+names[btn.dataset.login]+" هنوز به سرویس احراز هویت متصل نشده است. این بخش پس از راه‌اندازی سرور فعال می‌شود.");
+  method=btn.dataset.login;if(method==="google"){location.href="auth.php?action=google";return}
+  $("otp").hidden=false;$("step2").hidden=true;$("login-msg").textContent="";$("to").value=$("code").value="";
+  $("to").type=method==="email"?"email":"tel";$("to").placeholder=method==="email"?"name@example.com":"09123456789";$("to").focus();
 });
-$("sub-link").onclick=()=>$("menu").close();
+$("to").oninput=()=>$("step2").hidden=true;
+$("get-code").onclick=e=>run(e.target,async()=>{await auth("send",{type:method,to:$("to").value});$("step2").hidden=false;$("login-msg").textContent="کد ارسال شد.";$("code").focus()});
+$("check").onclick=e=>run(e.target,async()=>{const j=await auth("verify",{type:method,to:$("to").value,code:$("code").value});setUser(j.user);$("menu").close();toast("✅ وارد شدی")});
+$("logout").onclick=e=>run(e.target,async()=>{await auth("logout",{});setUser(null)});
+$("clip").addEventListener("click",e=>{if(!requireLogin())e.preventDefault()});
+document.querySelectorAll('a[href="#subscribe"]').forEach(a=>a.onclick=e=>{if(!requireLogin())e.preventDefault();else $("menu").close()});
+const result=new URLSearchParams(location.search).get("login");
+if(result){history.replaceState(null,"",location.pathname+location.hash);
+  ready.then(()=>toast(result==="ok"?"✅ وارد شدی":result==="google_off"?"ورود با گوگل هنوز فعال نشده است":"ورود با گوگل انجام نشد"))}
 $("open").onclick=()=>$("menu").showModal();$("close").onclick=()=>$("menu").close();
 onhashchange=route;route();
 </script></body></html>
